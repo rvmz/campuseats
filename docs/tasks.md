@@ -6,12 +6,12 @@ Check these off in order. Each item has a `Session N:` comment at the file you a
 
 Explanation: [session-01.md](session-01.md).
 
-- [ ] `config.Load` reads `HTTP_ADDR` (default `:8080`)
-- [ ] `logx.New` returns a JSON logger with a `service` attribute
-- [ ] `gateway` serves `GET /healthz` with 200 and does not touch a database
-- [ ] Ctrl-C stops `gateway` via `Shutdown` within 10 seconds
-- [ ] `TestHealth` uses `httptest` and does not bind a port
-- [ ] `order`, `kitchen`, and `notifier` start, log, and block until SIGINT/SIGTERM
+- [x] `config.Load` reads `HTTP_ADDR` (default `:8080`)
+- [x] `logx.New` returns a JSON logger with a `service` attribute
+- [x] `gateway` serves `GET /healthz` with 200 and does not touch a database
+- [x] Ctrl-C stops `gateway` via `Shutdown` within 10 seconds
+- [x] `TestHealth` uses `httptest` and does not bind a port
+- [x] `order`, `kitchen`, and `notifier` start, log, and block until SIGINT/SIGTERM
 
 ## 2 — System design
 
