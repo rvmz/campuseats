@@ -1,6 +1,6 @@
 # Session 2 — Where an order lives
 
-Session 1 made a process that can start and stop. This session decides what the processes are allowed to do. Later sessions implement this document. They do not invent a second design.
+Session 1 made a process that can start and stop. This session decides what the processes are allowed to do. Later sessions implement this document. They do not invent a second(*different?) design.
 
 Write `docs/architecture.md` in your own sentences. The names in this file are the contract: routes, RPCs, statuses, and the topic. If you rename one, change the proto, the OpenAPI file, and `internal/order/status.go` in the same commit.
 
@@ -8,7 +8,7 @@ By the end:
 
 - every heading in `docs/architecture.md` is filled in
 - the place-order sequence names HTTP, gRPC, SQL, and Kafka, and marks which step returns to the student
-- two SLOs have numbers
+- two SLOs (Service Level Object) have numbers
 - three failures say what is still true afterwards
 - `api/proto` and `api/openapi/gateway.yaml` use the same names as the API table
 

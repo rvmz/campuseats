@@ -17,11 +17,11 @@ Explanation: [session-01.md](session-01.md).
 
 Explanation: [session-02.md](session-02.md).
 
-- [ ] Every heading in `docs/architecture.md` is filled in
-- [ ] The place-order sequence names who talks HTTP, who talks gRPC, and who writes Postgres
-- [ ] Two SLOs have numbers: `POST /v1/orders` latency, and how quickly the kitchen sees a committed order
-- [ ] Three failures say what the student still has afterwards
-- [ ] Proto and OpenAPI names match the API table in that doc
+- [x] Every heading in `docs/architecture.md` is filled in
+- [x] The place-order sequence names who talks HTTP, who talks gRPC, and who writes Postgres
+- [x] Two SLOs have numbers: `POST /v1/orders` latency, and how quickly the kitchen sees a committed order
+- [x] Three failures say what the student still has afterwards
+- [x] Proto and OpenAPI names match the API table in that doc
 
 ## 3 — Databases
 
