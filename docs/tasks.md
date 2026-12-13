@@ -6,35 +6,35 @@ Check these off in order. Each item has a `Session N:` comment at the file you a
 
 Explanation: [session-01.md](session-01.md).
 
-- [ ] `config.Load` reads `HTTP_ADDR` (default `:8080`)
-- [ ] `logx.New` returns a JSON logger with a `service` attribute
-- [ ] `gateway` serves `GET /healthz` with 200 and does not touch a database
-- [ ] Ctrl-C stops `gateway` via `Shutdown` within 10 seconds
-- [ ] `TestHealth` uses `httptest` and does not bind a port
-- [ ] `order`, `kitchen`, and `notifier` start, log, and block until SIGINT/SIGTERM
+- [x] `config.Load` reads `HTTP_ADDR` (default `:8080`)
+- [x] `logx.New` returns a JSON logger with a `service` attribute
+- [x] `gateway` serves `GET /healthz` with 200 and does not touch a database
+- [x] Ctrl-C stops `gateway` via `Shutdown` within 10 seconds
+- [x] `TestHealth` uses `httptest` and does not bind a port
+- [x] `order`, `kitchen`, and `notifier` start, log, and block until SIGINT/SIGTERM
 
 ## 2 — System design
 
 Explanation: [session-02.md](session-02.md).
 
-- [ ] Every heading in `docs/architecture.md` is filled in
-- [ ] The place-order sequence names who talks HTTP, who talks gRPC, and who writes Postgres
-- [ ] Two SLOs have numbers: `POST /v1/orders` latency, and how quickly the kitchen sees a committed order
-- [ ] Three failures say what the student still has afterwards
-- [ ] Proto and OpenAPI names match the API table in that doc
+- [x] Every heading in `docs/architecture.md` is filled in
+- [x] The place-order sequence names who talks HTTP, who talks gRPC, and who writes Postgres
+- [x] Two SLOs have numbers: `POST /v1/orders` latency, and how quickly the kitchen sees a committed order
+- [x] Three failures say what the student still has afterwards
+- [x] Proto and OpenAPI names match the API table in that doc
 
 ## 3 — Databases
 
 Explanation: [session-03.md](session-03.md). Postgres user is `campuseats`, the same URL as `.env.example`.
 
-- [ ] `migrations/001_init.sql` applies with goose up and reverses with goose down
-- [ ] Money is integer cents. Status has a check constraint
-- [ ] `orders.idempotency_key` and the `outbox` table exist
-- [ ] Creating an order and its items is one transaction
+- [x] `migrations/001_init.sql` applies with goose up and reverses with goose down
+- [x] Money is integer cents. Status has a check constraint
+- [x] `orders.idempotency_key` and the `outbox` table exist
+- [x] Creating an order and its items is one transaction
 - [ ] A failing item insert leaves no order row
 - [ ] Price on the line is copied from `menu_items` at insert time
 - [ ] `scripts/seed.sql` loads the fixed users, restaurant, and two items
-- [ ] Generated sqlc code in `internal/gen/sqlc` is committed
+- [x] Generated sqlc code in `internal/gen/sqlc` is committed
 
 ## 4 — REST and gRPC
 

@@ -1,12 +1,16 @@
 syntax = "proto3";
-
 package kitchen.v1;
 
+import "../../common/v1/common.proto"
 option go_package = "campuseats/internal/gen/kitchen/v1;kitchenv1";
 
 // Session 2: docs/session-02.md. Declare AcceptOrder, RejectOrder, MarkReady.
 // Session 5: the HTTP accept route checks the role and returns 204.
 // Session 6: each command updates orders.status and inserts an outbox row
 // in the same transaction.
+
 service KitchenService {
+  rpc AcceptOrder(OrderRequest) returns (Order);
+  rpc RejectOrder(OrderRequest) returns (Order);
+  rpc MarkReady(OrderRequest)   returns (Order);
 }

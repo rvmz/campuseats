@@ -1,11 +1,35 @@
 syntax = "proto3";
-
 package order.v1;
 
+import "../../common/v1/common.proto"
 option go_package = "campuseats/internal/gen/order/v1;orderv1";
+
+
 
 // Session 2: docs/session-02.md. Declare CreateOrder and GetOrder.
 // Session 4: docs/session-04.md. Generate Go and implement them in cmd/order.
 // The gateway calls this service. It does not write SQL itself.
 service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc GetOrder(GetOrderRequest) returns (Order);
+}
+
+message CreateOrderRequest {
+  string        user_id = 1;
+  string        restaurant_id = 2;
+  string        idempotency_key = 3;
+  repeated Item items = 4;
+}
+
+message Item {
+  string    menu_item_id = 1;
+  int32     quantity = 2;
+}
+
+message GetOrderRequest {
+  string    order_id = 1;
+}
+
+message OrderRequest {
+  string    order_id = 1;
 }

@@ -1,0 +1,9 @@
+syntax = "proto3"
+package common.v1
+
+message Order {
+  string id = 1;
+  string user_id = 2;
+  string restaurant_id = 3;
+  string status = 4;
+}

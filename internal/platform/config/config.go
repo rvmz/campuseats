@@ -1,7 +1,10 @@
 // Package config loads process configuration from the environment.
 package config
 
-import "errors"
+
+// Temporarily not used.
+// import "errors"
+import "os"
 
 // Config is the runtime configuration shared by CampusEats processes.
 // A field stays zero until the session that needs it.
@@ -28,10 +31,24 @@ type Config struct {
 	AWSRegion string
 }
 
+func getenv(key string, fallback string) string {
+	value, ok := os.LookupEnv(key);
+	if ok && value != "" {
+		return value
+	}
+	return fallback
+}
+
 // Load reads configuration from the environment.
 // Session 1: default HTTP_ADDR to ":8080" and return a Config.
 // Later sessions: read the fields above. Missing JWT_SECRET and DATABASE_URL
 // are errors in the process that requires them, not in every process.
 func Load() (Config, error) {
-	return Config{}, errors.New("config: Load not implemented")
+	config := Config {
+		HTTPAddr: getenv("HTTP_ADDR", ":8080"),
+	}
+	// was: 
+	//	status := errors.New("config: Load not implemented")
+	var status error = nil;
+	return config, status; 
 }
