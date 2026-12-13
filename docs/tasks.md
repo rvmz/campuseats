@@ -27,14 +27,14 @@ Explanation: [session-02.md](session-02.md).
 
 Explanation: [session-03.md](session-03.md). Postgres user is `campuseats`, the same URL as `.env.example`.
 
-- [ ] `migrations/001_init.sql` applies with goose up and reverses with goose down
-- [ ] Money is integer cents. Status has a check constraint
-- [ ] `orders.idempotency_key` and the `outbox` table exist
-- [ ] Creating an order and its items is one transaction
+- [x] `migrations/001_init.sql` applies with goose up and reverses with goose down
+- [x] Money is integer cents. Status has a check constraint
+- [x] `orders.idempotency_key` and the `outbox` table exist
+- [x] Creating an order and its items is one transaction
 - [ ] A failing item insert leaves no order row
 - [ ] Price on the line is copied from `menu_items` at insert time
 - [ ] `scripts/seed.sql` loads the fixed users, restaurant, and two items
-- [ ] Generated sqlc code in `internal/gen/sqlc` is committed
+- [x] Generated sqlc code in `internal/gen/sqlc` is committed
 
 ## 4 — REST and gRPC
 
